@@ -1,34 +1,22 @@
-# Operit2 Skill Distiller · v1.0.10
+# Operit2 Skill Distiller (经验沉淀器) · v1.0.11
 
 > Make Operit2 smarter the more you use it: Hermes-style automatic post-task review that distills reusable skills.
 
-> **Version note**: the current version is **v1.0.10**. v1.0.10 fixes two review findings: (1) auth headers are now masked **as a whole** - everything after the header name up to the closing quote or line end (quoted params, escaped-quote text and the session parameters that follow, e.g. sessionid) collapses into one `[redacted]`; sessionid / session_id / jsessionid / phpsessid / sid also join the credential keywords; (2) **legacy cleanup** - when the plugin opens its state the same rules scrub old records, recognising partially-masked headers written by older versions (scheme word hidden, token left behind) and saving the cleaned state. v1.0.9: auth-header handling, case-insensitive scheme, Cookie/Set-Cookie headers, state scrub on open. v1.0.8: case-insensitive keys, redact-before-truncate, strict placeholder whitelist, per-quote boundaries, count-only debug logs. v1.0.7: redacted IPC fields, job.error redacted at write. v1.0.6: quote-boundary parsing, complete placeholders only. v1.0.5: country-code phones, quoted keys, Chinese keyword assignments, platforms/requiresTools scan. v1.0.4: format-validation field-only logs, status/notification redaction. v1.0.3: log redaction. v1.0.2: metadata scan. v1.0.0/v1.0.1 not listed.
+> **Version note**: the current version is **v1.0.11**. v1.0.11 fixes two review findings: (1) auth headers are now masked **as a whole** - everything after the header name up to the closing quote or line end (quoted params, escaped-quote text and the session parameters that follow, e.g. sessionid) collapses into one `[redacted]`; sessionid / session_id / jsessionid / phpsessid / sid also join the credential keywords; (2) **legacy cleanup** - when the plugin opens its state the same rules scrub old records, recognising partially-masked headers written by older versions (scheme word hidden, token left behind) and saving the cleaned state. v1.0.9: auth-header handling, case-insensitive scheme, Cookie/Set-Cookie headers, state scrub on open. v1.0.8: case-insensitive keys, redact-before-truncate, strict placeholder whitelist, per-quote boundaries, count-only debug logs. v1.0.7: redacted IPC fields, job.error redacted at write. v1.0.6: quote-boundary parsing, complete placeholders only. v1.0.5: country-code phones, quoted keys, Chinese keyword assignments, platforms/requiresTools scan. v1.0.4: format-validation field-only logs, status/notification redaction. v1.0.3: log redaction. v1.0.2: metadata scan. v1.0.0/v1.0.1 not listed.
 
-
-**This is the English-only repository** (documentation only). Every downloadable file — the plugin `.toolpkg`, the companion `SKILL.md`, the install guides and the Curator workflow — is attached to the release of the main repository:
-
-**Release: https://github.com/OMOX563/operit-skill-distiller/releases/tag/v1.0.10**
 
 | Item | Value |
 | --- | --- |
-| This repo (English docs) | https://github.com/OMOX563/operit-skill-distiller-en |
-| Main repo (source + releases) | https://github.com/OMOX563/operit-skill-distiller |
-| Latest release | https://github.com/OMOX563/operit-skill-distiller/releases/tag/v1.0.10 |
-| Plugin artifact | [`skill_distiller-v1.0.10.toolpkg`](https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.0.10/skill_distiller-v1.0.10.toolpkg) |
-| Companion Skill | [`SKILL.md`](https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.0.10/SKILL.md) (`skill_creator`) |
-| Curator workflow | [`skill-library-weekly-curator.json`](https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.0.10/skill-library-weekly-curator.json) |
-| Install guide | [`INSTALL.md`](INSTALL.md) (this repo) |
-| Operit2 market | Search **Skill Distiller** in the Operit2 plugin store (entry ID: `package-com-operit2-skill-distiller-artifact-1-0-0`) |
+| Repository | https://github.com/OMOX563/operit-skill-distiller |
+| Latest release | https://github.com/OMOX563/operit-skill-distiller/releases/tag/v1.0.11 |
+| Plugin artifact | `dist/skill_distiller-v1.0.11.toolpkg` (same name as the release asset) |
+| Companion Skill | [`SKILL.md`](SKILL.md) (`skill_creator`) |
+| Curator workflow | [`workflows/skill-library-weekly-curator.json`](workflows/skill-library-weekly-curator.json) |
+| Install guide | English [`INSTALL.en.md`](INSTALL.en.md) ・ 中文 [`INSTALL.md`](INSTALL.md) |
+| Chinese README | [`README.md`](README.md) |
+| Operit2 market | Search **Skill Distiller** / **经验沉淀器** in the Operit2 plugin store (entry ID: `package-com-operit2-skill-distiller-artifact-1-0-0`) |
 
-### Release assets (main repo, tag `v1.0.10`)
-
-| Asset | Direct download |
-| --- | --- |
-| Plugin `.toolpkg` | https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.0.10/skill_distiller-v1.0.10.toolpkg |
-| Companion Skill `SKILL.md` | https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.0.10/SKILL.md |
-| Curator workflow JSON | https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.0.10/skill-library-weekly-curator.json |
-| Install guide (English) | https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.0.10/INSTALL.en.md |
-| Install guide (Chinese) | https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.0.10/INSTALL.md |
+> **English-only repository**: https://github.com/OMOX563/operit-skill-distiller-en (docs only; all downloads come from this repo's release)
 
 ## ⚠️ The plugin and its companion Skill are tightly coupled — install all of them
 
@@ -36,10 +24,10 @@ This is **not** a "drop in one toolpkg and you're done" plugin. The plugin and t
 
 | Component | File / source | Required | If missing |
 | --- | --- | --- | --- |
-| Plugin `com.operit2.skill_distiller` (subpackage `skill_distiller`) | [`skill_distiller-v1.0.10.toolpkg`](https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.0.10/skill_distiller-v1.0.10.toolpkg) | **Required** | Nothing works |
-| Companion Skill `skill_creator` | [`SKILL.md`](https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.0.10/SKILL.md) | **Required (tightly coupled)** | The subagent falls back to the plugin's short built-in rules: the review flow is incomplete and the quality of distilled/maintained skills drops noticeably |
+| Plugin `com.operit2.skill_distiller` (subpackage `skill_distiller`) | `dist/skill_distiller-v1.0.11.toolpkg` | **Required** | Nothing works |
+| Companion Skill `skill_creator` | [`SKILL.md`](SKILL.md) | **Required (tightly coupled)** | The subagent falls back to the plugin's short built-in rules: the review flow is incomplete and the quality of distilled/maintained skills drops noticeably |
 | Official subagent plugin `com.operit.subagents ≥ 0.1.7` | Plugin store / package manager | **Required** | No review subagent can be spawned; jobs end as `failed` |
-| Curator workflow | [`skill-library-weekly-curator.json`](https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.0.10/skill-library-weekly-curator.json) | Recommended | You can still trigger curation manually or let the AI tidy the library; it just won't run weekly |
+| Curator workflow | [`workflows/skill-library-weekly-curator.json`](workflows/skill-library-weekly-curator.json) | Recommended | You can still trigger curation manually or let the AI tidy the library; it just won't run weekly |
 
 **Installing the plugin without `skill_creator` counts as an incomplete installation.** The plugin defaults to `SKILL_DISTILLER_SKILL_NAME=skill_creator` so the subagent loads it first, and the injected system prompt repeats the maintenance rules.
 
@@ -53,18 +41,18 @@ The mechanism imitates **Hermes Agent's skill distillation**: task ends → spaw
 
 1. Make sure the official subagent plugin `com.operit.subagents ≥ 0.1.7` is installed and enabled.
 2. Install the meta skill `skill_creator`: put `SKILL.md` at `<skills_dir>/skill_creator/SKILL.md` and set `visible true` (**do not skip**).
-3. Import `skill_distiller-v1.0.10.toolpkg` (release asset) and enable `com.operit2.skill_distiller`.
+3. Import `dist/skill_distiller-v1.0.11.toolpkg` and enable `com.operit2.skill_distiller`.
 4. Verify: `skill_distill_status` returns `config`; the toolbox shows **经验沉淀技能库 (Distilled Skill Library)**.
 5. Optional but recommended: import the Curator workflow, review its nodes, enable it (runs every Sunday 04:00).
 
-> Prefer to let the AI do it? Hand the whole of [`INSTALL.md`](INSTALL.md) to Operit2's AI and say "install this following the guide". Every step is written as `operit_editor` / `workflow` commands the model can run directly.
+> Prefer to let the AI do it? Hand the whole of [`INSTALL.en.md`](INSTALL.en.md) (or [`INSTALL.md`](INSTALL.md)) to Operit2's AI and say "install this following the guide". Every step is written as `operit_editor` / `workflow` commands the model can run directly.
 
-## What's in v1.0.10
+## What's in v1.0.11
 
-- Plugin: `com.operit2.skill_distiller` v1.0.10 (`installation_scope: space`, API `2.0.1`, subpackage `skill_distiller` exposes 12 model tools and 9 environment variables)
+- Plugin: `com.operit2.skill_distiller` v1.0.11 (`installation_scope: space`, API `2.0.1`, subpackage `skill_distiller` exposes 12 model tools and 9 environment variables)
 - Companion Skill: `skill_creator` (subagent review flow + the "proactive distillation" judgment and maintenance rules for the main AI)
 - Workflow: `技能库每周整理（Curator）` — manual trigger + weekly Sunday 04:00 (cron `0 4 * * 0`); skips automatically when the library is small and healthy, otherwise dispatches an AI session with strict curation constraints
-- Docs: English docs in this repo (`README.md`, `INSTALL.md`); Chinese docs in the [main repo](https://github.com/OMOX563/operit-skill-distiller)
+- Docs: Chinese README, English README (this file), `INSTALL.md`, `INSTALL.en.md`
 - Everything below documents the plugin's full behaviour (v0.1.x → v3 → v4)
 
 ---
@@ -118,7 +106,7 @@ Some Operit2 builds report `currentTurnToolInvocationCount` and `currentSessionT
 - **Rollback**: `distilled_skill_restore({name, version})` restores a snapshot as a new version; the UI detail page has a "restore this version" button.
 - **L2 attachments**: `distilled_skill_file_write/delete` manage `references/`, `templates/`, `scripts/`, `assets/` (≤3000 chars per file, ≤8 files, ≤6000 chars total by default). `distilled_skill_read({name, path})` loads one.
 - **Metadata & search**: `category`, `tags`; `distilled_skill_search({query?, tags?, category?, include_archived?, include_unavailable?, limit?})` scores id/tags/description/body/attachments and returns snippets.
-- **Safety & quality lint** (pure functions): **blockers** — private key headers, `sk-/ghp_/AKIA/xox-/Bearer` tokens, plaintext password/token/secret/api_key assignments (placeholders allowed; since v1.0.10 also Chinese keywords 密码/口令/密钥/令牌), mainland China phone numbers, ID numbers, prompt-injection phrases; **the same rules also scan the catalog-visible metadata — skill name (id), `tags`, `category` and attachment paths (`path`)** (since v1.0.3, the field name is included in the blocker; since v1.0.10 also platforms and requiresTools); **log redaction** (since v1.0.3): every log field (including the in-memory lines from `skill_distill_status`) is passed through the same rules and credentials/phone/ID numbers become `[redacted]`, and a safety rejection only logs the offending field names plus the reason — never the skill name or path value; **v1.0.4**: log redaction also covers plaintext credential assignments (`password=…`, `token: …`, `密码是…` — keyword kept, value replaced by `[redacted]`); *format-validation* rejections (invalid skill name, body too long, unparsable platforms/requires_tools) log only `field` + `reason`, never the raw name; `skill_distill_status` redacts each job's `title`, `error`, `result` (reply summary) and `skill` summary before returning, and the completion notification title/body are redacted as well; **v1.0.5**: redaction also covers country-code phone numbers (`+86`/`86`), quoted JSON credentials (`"password":"…"`) and Chinese keywords (密码/口令/密钥/令牌 + 是/为/colon/equals); **warnings** — missing "when to use / steps / verification" sections, PR/issue/date/email/TODO traces, similarity ≥55% with an existing skill.
+- **Safety & quality lint** (pure functions): **blockers** — private key headers, `sk-/ghp_/AKIA/xox-/Bearer` tokens, plaintext password/token/secret/api_key assignments (placeholders allowed; since v1.0.11 also Chinese keywords 密码/口令/密钥/令牌), mainland China phone numbers, ID numbers, prompt-injection phrases; **the same rules also scan the catalog-visible metadata — skill name (id), `tags`, `category` and attachment paths (`path`)** (since v1.0.3, the field name is included in the blocker; since v1.0.11 also platforms and requiresTools); **log redaction** (since v1.0.3): every log field (including the in-memory lines from `skill_distill_status`) is passed through the same rules and credentials/phone/ID numbers become `[redacted]`, and a safety rejection only logs the offending field names plus the reason — never the skill name or path value; **v1.0.4**: log redaction also covers plaintext credential assignments (`password=…`, `token: …`, `密码是…` — keyword kept, value replaced by `[redacted]`); *format-validation* rejections (invalid skill name, body too long, unparsable platforms/requires_tools) log only `field` + `reason`, never the raw name; `skill_distill_status` redacts each job's `title`, `error`, `result` (reply summary) and `skill` summary before returning, and the completion notification title/body are redacted as well; **v1.0.5**: redaction also covers country-code phone numbers (`+86`/`86`), quoted JSON credentials (`"password":"…"`) and Chinese keywords (密码/口令/密钥/令牌 + 是/为/colon/equals); **warnings** — missing "when to use / steps / verification" sections, PR/issue/date/email/TODO traces, similarity ≥55% with an existing skill.
 - **Usage stats & archive**: `distilled_skill_read` by the main AI increments `usage.reads`; `distilled_skill_archive({name, archived})` archives/restores (archived skills leave the catalog and default search).
 - **Observability**: `skill_distill_status({include_logs?, log_limit?})` returns `skipStats` plus the last ≤200 in-memory log lines.
 - **Candidate skills from user input**: `registerPromptInputHook` extracts ≤12 keywords from the user message and matches them against id/description/tags/attachment paths; the top 3 are listed as "candidate skills" right above the catalog.
