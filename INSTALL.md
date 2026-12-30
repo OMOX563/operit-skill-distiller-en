@@ -1,38 +1,38 @@
-# Install Guide · Operit2 Skill Distiller v1.0.9
+# Install Guide · Operit2 Skill Distiller v1.0.10
 
 This document is both human documentation and an **install script for the model**: every step is written as `operit_editor` / `workflow` commands that Operit2's AI can execute directly.
 
 **Recommended use**: hand the whole document (or the URL below) to Operit2's AI and say "install this following the guide". Ask it to go step by step and report the result of each step.
 
-- Install guide (English, this repo): https://raw.githubusercontent.com/OMOX563/operit-skill-distiller-en/main/INSTALL.md (release asset: https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.0.9/INSTALL.en.md)
+- Install guide (English, this repo): https://raw.githubusercontent.com/OMOX563/operit-skill-distiller-en/main/INSTALL.md (release asset: https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.0.10/INSTALL.en.md)
 - Main repo (source + releases): https://github.com/OMOX563/operit-skill-distiller
-- Latest release: https://github.com/OMOX563/operit-skill-distiller/releases/tag/v1.0.9
+- Latest release: https://github.com/OMOX563/operit-skill-distiller/releases/tag/v1.0.10
 
 ## 0. What you need (all of it)
 
 | Component | Where to get it | Required |
 | --- | --- | --- |
-| Plugin `skill_distiller-v1.0.9.toolpkg` | Release: https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.0.9/skill_distiller-v1.0.9.toolpkg (or the Operit2 market, see 0.3) | **Required** |
-| Companion Skill `SKILL.md` (`skill_creator`) | https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.0.9/SKILL.md | **Required (tightly coupled with the plugin)** |
+| Plugin `skill_distiller-v1.0.10.toolpkg` | Release: https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.0.10/skill_distiller-v1.0.10.toolpkg (or the Operit2 market, see 0.3) | **Required** |
+| Companion Skill `SKILL.md` (`skill_creator`) | https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.0.10/SKILL.md | **Required (tightly coupled with the plugin)** |
 | Official subagent plugin `com.operit.subagents ≥ 0.1.7` | Plugin store / package manager | **Required** |
-| Curator workflow `workflows/skill-library-weekly-curator.json` | https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.0.9/skill-library-weekly-curator.json | Recommended (weekly curation) |
+| Curator workflow `workflows/skill-library-weekly-curator.json` | https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.0.10/skill-library-weekly-curator.json | Recommended (weekly curation) |
 
 - Project home: https://github.com/OMOX563/operit-skill-distiller
 - All releases: https://github.com/OMOX563/operit-skill-distiller/releases
 
 ### 0.1 Download the files
 
-Humans: open the release page in a browser and download `skill_distiller-v1.0.9.toolpkg` and `SKILL.md` to the phone (e.g. `/sdcard/Download/`).
+Humans: open the release page in a browser and download `skill_distiller-v1.0.10.toolpkg` and `SKILL.md` to the phone (e.g. `/sdcard/Download/`).
 
 Models: use the terminal:
 
 ```bash
-curl -L -o /sdcard/Download/skill_distiller-v1.0.9.toolpkg \
-  https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.0.9/skill_distiller-v1.0.9.toolpkg
+curl -L -o /sdcard/Download/skill_distiller-v1.0.10.toolpkg \
+  https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.0.10/skill_distiller-v1.0.10.toolpkg
 curl -L -o /sdcard/Download/SKILL.md \
-  https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.0.9/SKILL.md
+  https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.0.10/SKILL.md
 curl -L -o /sdcard/Download/skill-library-weekly-curator.json \
-  https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.0.9/skill-library-weekly-curator.json
+  https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.0.10/skill-library-weekly-curator.json
 ```
 
 > If GitHub is hard to reach from the phone, download on any machine that can reach GitHub and copy the files over. Installing from the market (0.3) only gives you the plugin — **the Skill still has to be installed in step 1**.
@@ -69,7 +69,7 @@ Have Operit2's AI use `operit_editor`:
 Have the AI run:
 
 ```
-args: ["package","import","/sdcard/Download/skill_distiller-v1.0.9.toolpkg"]
+args: ["package","import","/sdcard/Download/skill_distiller-v1.0.10.toolpkg"]
 args: ["package","enable","com.operit2.skill_distiller"]
 args: ["package","list"]                                  # confirm enabled: true
 args: ["package","show","com.operit2.skill_distiller"]    # see subpackage skill_distiller and tool names
