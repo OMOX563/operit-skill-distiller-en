@@ -58,7 +58,7 @@ Reuse
 ## Local Verification & Packaging (Zero External Dependencies)
 
 ```bash
-node tests/run.mjs       # 26 security, Hermes loop, and Space sync safety test suites
+node tests/run.mjs       # 28 security, Hermes loop, and Space sync safety test suites
 node scripts/check.mjs   # manifest, METADATA (14 tools / 9 env), hook & UI registration checks
 python scripts/pack.py   # runs all gates above before writing dist/skill_distiller-v1.1.0.toolpkg
 ```
