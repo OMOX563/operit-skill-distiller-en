@@ -1,4 +1,4 @@
-# Install Guide · Operit2 Skill Distiller v1.1.4
+# Install Guide · Operit2 Skill Distiller v1.1.5
 
 This guide is written for **both humans and Operit2 AI models**. Hand it to Operit2's AI and say `"install this following the guide"` — the AI can execute every step deterministically and verify the result.
 
@@ -18,7 +18,7 @@ If you are an AI assistant installing this plugin for the user:
 
 | Component | Filename | Download URL (if not local) | Required |
 | --- | --- | --- | --- |
-| Plugin package | `skill_distiller-v1.1.4.toolpkg` | https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.1.4/skill_distiller-v1.1.4.toolpkg | **Required** |
+| Plugin package | `skill_distiller-v1.1.5.toolpkg` | https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.1.5/skill_distiller-v1.1.5.toolpkg | **Required** |
 | Meta-skill | `SKILL.md` (`skill_creator`) | https://raw.githubusercontent.com/OMOX563/operit-skill-distiller/main/SKILL.md | **Required** |
 | Official subagents plugin | `com.operit.subagents ≥ 0.1.7` | Operit2 Store / Package Manager | **Required** |
 | Weekly Curator workflow | `skill-library-weekly-curator.json` | https://raw.githubusercontent.com/OMOX563/operit-skill-distiller/main/workflows/skill-library-weekly-curator.json | Optional |
@@ -38,8 +38,8 @@ Call `operit_editor`:
 
 ### 0.2 Download files (skip if already on device)
 ```bash
-curl -L -o /sdcard/Download/skill_distiller-v1.1.4.toolpkg \
-  https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.1.4/skill_distiller-v1.1.4.toolpkg
+curl -L -o /sdcard/Download/skill_distiller-v1.1.5.toolpkg \
+  https://github.com/OMOX563/operit-skill-distiller/releases/download/v1.1.5/skill_distiller-v1.1.5.toolpkg
 curl -L -o /sdcard/Download/SKILL.md \
   https://raw.githubusercontent.com/OMOX563/operit-skill-distiller/main/SKILL.md
 # Optional weekly curator workflow
