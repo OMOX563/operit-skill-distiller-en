@@ -1,13 +1,13 @@
-# Operit2 Skill Distiller (经验沉淀器) · v1.1.6
+# Operit2 Skill Distiller (经验沉淀器) · v1.1.7
 
 > Hermes-style skill distillation & refine-on-use loop for Operit2: observes task trajectories, detects high-value learning signals, spawns background reviews, and maintains a plugin-owned skill library.
 
 | Item | Details |
 | --- | --- |
-| Version | **v1.1.6** (`com.operit2.skill_distiller`, `installation_scope: space`, API `2.0.1`) |
+| Version | **v1.1.7** (`com.operit2.skill_distiller`, `installation_scope: space`, API `2.0.1`) |
 | Repository | https://github.com/OMOX563/operit-skill-distiller |
-| Latest Release | https://github.com/OMOX563/operit-skill-distiller/releases/tag/v1.1.6 |
-| Plugin Artifact | `dist/skill_distiller-v1.1.6.toolpkg` (Operit2 Store: **Skill Distiller** / **经验沉淀器**) |
+| Latest Release | https://github.com/OMOX563/operit-skill-distiller/releases/tag/v1.1.7 |
+| Plugin Artifact | `dist/skill_distiller-v1.1.7.toolpkg` (Operit2 Store: **Skill Distiller** / **经验沉淀器**) |
 | Guides | [Install Guide (EN / AI-Executable)](INSTALL.en.md) ・ [中文安装说明](INSTALL.md) ・ [中文 README](README.md) |
 | Companion Files | Meta-skill [`SKILL.md`](SKILL.md) (`skill_creator`) ・ Weekly Curator [`workflows/skill-library-weekly-curator.json`](workflows/skill-library-weekly-curator.json) |
 
@@ -37,7 +37,7 @@ Reuse
 
 | Component | Source | Required |
 | --- | --- | --- |
-| Plugin `skill_distiller-v1.1.6.toolpkg` | Release / Store | **Required** |
+| Plugin `skill_distiller-v1.1.7.toolpkg` | Release / Store | **Required** |
 | Meta-skill `SKILL.md` (`skill_creator`) | [`SKILL.md`](SKILL.md) | **Required** |
 | Official subagents `com.operit.subagents ≥ 0.1.7` | Store / Package Manager | **Required** |
 | Weekly Curator workflow | [`workflows/skill-library-weekly-curator.json`](workflows/skill-library-weekly-curator.json) | Recommended |
@@ -58,7 +58,7 @@ Reuse
 ## Local Verification & Packaging (Zero External Dependencies)
 
 ```bash
-node tests/run.mjs       # 40 security, Hermes loop, and Space sync safety test suites
+node tests/run.mjs       # 41 security, Hermes loop, and Space sync safety test suites
 node scripts/check.mjs   # manifest, METADATA (14 tools / 9 env), hook & UI registration checks
-python scripts/pack.py   # runs all gates above before writing dist/skill_distiller-v1.1.6.toolpkg
+python scripts/pack.py   # runs all gates above before writing dist/skill_distiller-v1.1.7.toolpkg
 ```
